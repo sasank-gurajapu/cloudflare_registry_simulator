@@ -19,7 +19,8 @@ export const CloudflareAgentReadiness: React.FC = () => {
   } = useSimulator();
 
   return (
-    <div className="flex-1 overflow-y-auto p-8 lg:p-10 bg-white font-sans text-gray-800 space-y-8 select-none">
+    <div className="flex-1 overflow-y-auto p-8 lg:p-10 bg-white font-sans text-gray-800 select-none">
+      <div className="max-w-6xl mx-auto space-y-8">
       {/* Top Header & Main Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-200">
         <div>
@@ -225,6 +226,7 @@ export const CloudflareAgentReadiness: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };

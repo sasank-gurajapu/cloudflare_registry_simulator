@@ -56,7 +56,7 @@ export const HeaderNavigation: React.FC = () => {
           }`}
         >
           <Store className="w-4 h-4" />
-          <span>Merchant (Cloudflare)</span>
+          <span>Cloudflare</span>
         </button>
 
         <button
@@ -68,7 +68,7 @@ export const HeaderNavigation: React.FC = () => {
           }`}
         >
           <Bot className="w-4 h-4" />
-          <span>Shopper (ChatGPT)</span>
+          <span>ChatGPT</span>
         </button>
 
         <button
