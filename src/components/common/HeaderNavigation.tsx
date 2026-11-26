@@ -68,7 +68,7 @@ export const HeaderNavigation: React.FC = () => {
           }`}
         >
           <Bot className="w-4 h-4" />
-          <span>ChatGPT</span>
+          <span>Chat</span>
         </button>
 
         <button

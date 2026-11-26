@@ -26,6 +26,8 @@ interface SimulatorContextType {
   // Merchant Opt-in & Registry State
   isOptedIn: boolean;
   toggleOptIn: (override?: boolean) => void;
+  catalogFixed: boolean;
+  fixCatalogProducts: () => void;
   botPreferenceSync: boolean;
   toggleBotPreferenceSync: () => void;
   schemaConversionActive: boolean;
@@ -229,6 +231,7 @@ export const SimulatorProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   // Opt-in toggle state
   const [isOptedIn, setIsOptedIn] = useState<boolean>(false);
+  const [catalogFixed, setCatalogFixed] = useState<boolean>(false);
   const [botPreferenceSync, setBotPreferenceSync] = useState<boolean>(false);
   const [schemaConversionActive, setSchemaConversionActive] = useState<boolean>(true);
 
@@ -368,8 +371,13 @@ export const SimulatorProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setMessages([]);
   };
 
+  const fixCatalogProducts = () => {
+    setCatalogFixed(true);
+  };
+
   const resetDemo = () => {
     setIsOptedIn(false);
+    setCatalogFixed(false);
     setBotPreferenceSync(false);
     setUniqueVisitors(146);
     setTotalRequests(3320);
@@ -387,6 +395,8 @@ export const SimulatorProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setMerchantSection,
         isOptedIn,
         toggleOptIn,
+        catalogFixed,
+        fixCatalogProducts,
         botPreferenceSync,
         toggleBotPreferenceSync,
         schemaConversionActive,
