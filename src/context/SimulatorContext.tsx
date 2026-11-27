@@ -229,10 +229,10 @@ export const SimulatorProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [activeTab, setActiveTab] = useState<SimulatorTab>('merchant');
   const [merchantSection, setMerchantSection] = useState<MerchantSection>('agent-readiness');
 
-  // Opt-in toggle state
-  const [isOptedIn, setIsOptedIn] = useState<boolean>(false);
+  // Opt-in toggle state (default to active Opted-In state)
+  const [isOptedIn, setIsOptedIn] = useState<boolean>(true);
   const [catalogFixed, setCatalogFixed] = useState<boolean>(false);
-  const [botPreferenceSync, setBotPreferenceSync] = useState<boolean>(false);
+  const [botPreferenceSync, setBotPreferenceSync] = useState<boolean>(true);
   const [schemaConversionActive, setSchemaConversionActive] = useState<boolean>(true);
 
   // Dynamic Metrics
