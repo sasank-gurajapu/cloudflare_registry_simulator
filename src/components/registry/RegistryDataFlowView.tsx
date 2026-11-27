@@ -220,7 +220,7 @@ export const RegistryDataFlowView: React.FC = () => {
             </div>
 
             {/* ── CONNECTOR: SHOPPER ───▶ AI AGENT (Query) & AI AGENT ───▶ SHOPPER (Answer) ── */}
-            <div className="lg:w-[9%] flex-shrink-0 flex flex-col justify-center space-y-6 py-3 lg:py-0">
+            <div className="lg:w-[9%] flex-shrink-0 flex flex-col justify-center space-y-8 py-3 lg:py-0">
               {/* Top wire: Query (Left to Right: Shopper -> AI Agent) */}
               <div className="relative w-full flex items-center">
                 <div className={`h-1 w-full transition-colors duration-300 ${
@@ -232,8 +232,7 @@ export const RegistryDataFlowView: React.FC = () => {
                 <ArrowRight className={`w-4 h-4 flex-shrink-0 -ml-2 z-10 ${
                   activeStep >= 1 ? 'text-purple-400' : 'text-slate-500'
                 }`} />
-                {/* Pill label directly on path */}
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-900 border border-purple-500/40 text-[10px] font-mono font-semibold text-purple-300 whitespace-nowrap">
+                <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[10px] font-mono font-semibold text-slate-300 whitespace-nowrap">
                   Query
                 </span>
               </div>
@@ -255,7 +254,7 @@ export const RegistryDataFlowView: React.FC = () => {
                     greenFlow ? 'bg-emerald-300' : 'bg-blue-300'
                   }`} />
                 )}
-                <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 text-[10px] font-mono text-[#94A3B8] font-semibold">
+                <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[10px] font-mono font-semibold text-slate-300 whitespace-nowrap">
                   Answer
                 </span>
               </div>
@@ -283,75 +282,33 @@ export const RegistryDataFlowView: React.FC = () => {
               </div>
             </div>
 
-            {/* ── CONNECTOR: AI AGENT ◀───▶ TWO SOURCES (SVG + Pill Labels on Paths) ── */}
-            <div className="lg:w-[13%] flex-shrink-0 flex items-center justify-center py-3 lg:py-0">
-              <div className="relative w-full h-44 hidden lg:block">
-                <svg className="w-full h-full overflow-visible" viewBox="0 0 140 180" preserveAspectRatio="none">
-                  {/* Top path: AI Agent center (y=90) <-> UCP Registry (y=36) */}
-                  <path
-                    d="M 0 90 C 65 90, 65 36, 134 36"
-                    fill="none"
-                    stroke={greenFlow ? '#10B981' : '#64748B'}
-                    strokeWidth="3.5"
-                    className="transition-colors duration-500"
-                  />
-                  {/* Bottom path: AI Agent center (y=90) <-> Proprietary Deal Data (y=144) */}
-                  <path
-                    d="M 0 90 C 65 90, 65 144, 134 144"
-                    fill="none"
-                    stroke="#3B82F6"
-                    strokeWidth="3.5"
-                  />
-                  {/* Arrowheads pointing left into AI Agent */}
-                  <polygon
-                    points="6,84 0,90 6,96"
-                    fill={greenFlow ? '#10B981' : '#3B82F6'}
-                  />
-                  {/* Arrowhead into UCP Registry */}
-                  <polygon
-                    points="132,30 140,36 132,42"
-                    fill={greenFlow ? '#10B981' : '#64748B'}
-                  />
-                  {/* Arrowhead into Proprietary Deal Data */}
-                  <polygon
-                    points="132,138 140,144 132,150"
-                    fill="#3B82F6"
-                  />
-                </svg>
-
-                {/* Pill label directly on top SVG path: UCP Index */}
-                <div className="absolute left-1/2 -translate-x-1/2 top-[24px] z-10">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border whitespace-nowrap shadow-sm ${
-                    greenFlow
-                      ? 'bg-emerald-950 border-emerald-500/60 text-emerald-300'
-                      : 'bg-slate-900 border-slate-600 text-[#94A3B8]'
-                  }`}>
-                    UCP Index
-                  </span>
-                </div>
-
-                {/* Pill label directly on bottom SVG path: 1:1 Deals */}
-                <div className="absolute left-1/2 -translate-x-1/2 bottom-[22px] z-10">
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-950 border border-blue-500/60 text-[10px] font-mono font-bold text-blue-300 whitespace-nowrap shadow-sm">
-                    1:1 Deals
-                  </span>
-                </div>
-
-                {/* Animated packets returning from sources to AI Agent during Step 2 */}
+            {/* ── CONNECTOR: AI AGENT ◀───▶ TWO SOURCES (Straight Horizontal Lines) ── */}
+            <div className="lg:w-[13%] flex-shrink-0 flex flex-col justify-center space-y-24 py-4">
+              {/* Top straight wire: UCP Registry <-> AI Agent */}
+              <div className="relative w-full flex items-center">
+                <ArrowLeft className={`w-4 h-4 flex-shrink-0 -mr-2 z-10 transition-colors duration-500 ${
+                  greenFlow ? 'text-emerald-400' : 'text-slate-500'
+                }`} />
+                <div className={`h-1 w-full transition-colors duration-500 ${
+                  greenFlow ? 'bg-emerald-500 shadow-sm shadow-emerald-500/50' : 'bg-slate-600'
+                }`} />
+                <ArrowRight className={`w-4 h-4 flex-shrink-0 -ml-2 z-10 transition-colors duration-500 ${
+                  greenFlow ? 'text-emerald-400' : 'text-slate-500'
+                }`} />
                 {activeStep === 2 && greenFlow && (
-                  <div
-                    className="absolute w-3 h-3 rounded-full bg-emerald-300 shadow-lg shadow-emerald-400/70 animate-travel-dot-rtl"
-                    style={{ top: '32px' }}
-                  />
-                )}
-                {activeStep === 2 && (
-                  <div
-                    className="absolute w-3 h-3 rounded-full bg-blue-300 shadow-lg shadow-blue-400/70 animate-travel-dot-rtl"
-                    style={{ top: '138px' }}
-                  />
+                  <div className="absolute right-0 w-3 h-3 rounded-full bg-emerald-300 shadow-lg shadow-emerald-400/70 animate-travel-dot-rtl" />
                 )}
               </div>
-              <div className="lg:hidden text-xs font-mono text-[#94A3B8]">▼</div>
+
+              {/* Bottom straight wire: Proprietary Deal Data <-> AI Agent */}
+              <div className="relative w-full flex items-center">
+                <ArrowLeft className="w-4 h-4 flex-shrink-0 -mr-2 z-10 text-blue-400" />
+                <div className="h-1 w-full bg-blue-500 shadow-sm shadow-blue-500/40" />
+                <ArrowRight className="w-4 h-4 flex-shrink-0 -ml-2 z-10 text-blue-400" />
+                {activeStep === 2 && (
+                  <div className="absolute right-0 w-3 h-3 rounded-full bg-blue-300 shadow-lg shadow-blue-400/70 animate-travel-dot-rtl" />
+                )}
+              </div>
             </div>
 
             {/* ── 3. RIGHT-CENTER: TWO DATA SOURCES (STACKED) ── */}
